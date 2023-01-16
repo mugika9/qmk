@@ -32,8 +32,8 @@ qk_tap_dance_action_t tap_dance_actions[] = {
   [TD_CURLY] = ACTION_TAP_DANCE_DOUBLE(S(KC_LBRC), KC_LBRC),
   [TD_CLOSE_BRACKET] = ACTION_TAP_DANCE_DOUBLE(S(KC_0), S(KC_DOT)),
   [TD_CLOSE_CURLY] = ACTION_TAP_DANCE_DOUBLE(S(KC_RBRC), KC_RBRC),
-  [TD_QUOTDOUBLE] = ACTION_TAP_DANCE_DOUBLE(KC_QUOT, S(KC_QUOT)),
-  [TD_HYPHEN] = ACTION_TAP_DANCE_DOUBLE(KC_MINS, S(KC_MINS)),
+  [TD_QUOTDOUBLE] = ACTION_TAP_DANCE_DOUBLE(KC_QUOT, KC_DQUO),
+  [TD_HYPHEN] = ACTION_TAP_DANCE_DOUBLE(KC_MINS, KC_UNDS),
   [TD_BACKSLASH] = ACTION_TAP_DANCE_DOUBLE(KC_SLSH, KC_BSLS),
   [TD_ESC_CAPS] = ACTION_TAP_DANCE_DOUBLE(KC_ESC, KC_CAPS),
   [TD_AT_SHARP] = ACTION_TAP_DANCE_DOUBLE(S(KC_2),S(KC_3)),
@@ -95,8 +95,8 @@ enum myCombos {
     WE_ESCAPE,
 
     // Colemak Variant
-    TM_ENTER,
-    NE_ESCAPE,
+    /*TM_ENTER,*/
+    /*NE_ESCAPE,*/
 
     COMBO_LENGTH,
 };
@@ -110,8 +110,8 @@ const uint16_t PROGMEM cdot_combo[] = {KC_COMM, KC_DOT, COMBO_END};
 const uint16_t PROGMEM op_combo[] = {KC_O, KC_P, COMBO_END};
 const uint16_t PROGMEM we_combo[] = {KC_W, KC_E, COMBO_END};
 // Colemak
-const uint16_t PROGMEM tm_combo[] = {ARRT, SCMDN, COMBO_END};
-const uint16_t PROGMEM ne_combo[] = {SCMDN, LOWE, COMBO_END};
+/*const uint16_t PROGMEM tm_combo[] = {ARRT, SCMDN, COMBO_END};*/
+/*const uint16_t PROGMEM ne_combo[] = {SCMDN, LOWE, COMBO_END};*/
 
 
 combo_t key_combos[] = {
@@ -122,8 +122,8 @@ combo_t key_combos[] = {
   [CDOT_ENTER] = COMBO(cdot_combo, KC_ENT),
   [OP_STAB] = COMBO(op_combo, STAB),
   [WE_ESCAPE] = COMBO(we_combo, KC_ESC),
-  [TM_ENTER] = COMBO(tm_combo, KC_ENT),
-  [NE_ESCAPE] = COMBO(ne_combo, KC_ESC),
+  /*[TM_ENTER] = COMBO(tm_combo, KC_ENT),*/
+  /*[NE_ESCAPE] = COMBO(ne_combo, KC_ESC),*/
 };
 
 
@@ -225,7 +225,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  */
 [ARROW] = LAYOUT_minimalist(
   // left hand
-   TG(COLE), KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,        KC_HOME, KC_PGUP,  KC_PGDN, KC_END, KC_TRNS, 
+   TG(COLE), KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,        KC_HOME, KC_PGDN,  KC_PGUP, KC_END, KC_TRNS, 
    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,        KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, KC_TRNS, 
    QK_BOOT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,       LGUI(KC_LEFT), LGUI(KC_DOWN), LGUI(KC_UP), LGUI(KC_RIGHT), KC_TRNS,
                       KC_TRNS, KC_TRNS, KC_TRNS,     KC_TRNS, KC_TRNS, KC_TRNS
@@ -294,10 +294,9 @@ uint16_t get_combo_term(uint16_t index, combo_t *combo) {
     // or with combo index, i.e. its name from enum.
     switch (index) {
         case WE_ESCAPE:
+        case OI_ENTER:
         case OP_STAB:
             return 1;
-        case OI_ENTER:
-            return 5;
     }
 
     return COMBO_TERM;
