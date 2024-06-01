@@ -281,7 +281,9 @@ bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case CMDBACK:
         case C_O:
+        case C_A:
         case C_SCLN:
+        case LOWTAB:
             return false;
         default:
             return true;
@@ -294,6 +296,7 @@ uint16_t get_combo_term(uint16_t index, combo_t *combo) {
     // or with combo index, i.e. its name from enum.
     switch (index) {
         case WE_ESCAPE:
+            return 0;
         case OI_ENTER:
         case OP_STAB:
             return 1;
