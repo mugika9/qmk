@@ -197,7 +197,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  */
 [SYMB] = LAYOUT_minimalist(
   // left hand
-   KC_EXLM, KC_PPLS,         TD(TD_HYPHEN), KC_PEQL,          TD(TD_BRACKET),         TD(TD_CLOSE_BRACKET),  KC_7,    KC_8,    KC_9,    S(KC_7),
+   KC_EXLM, KC_PPLS,         TD(TD_HYPHEN), KC_EQL,          TD(TD_BRACKET),         TD(TD_CLOSE_BRACKET),  KC_7,    KC_8,    KC_9,    S(KC_7),
    KC_GRV,  S(KC_8),         S(KC_5),       TD(TD_BACKSLASH), TD(TD_CURLY),            TD(TD_CLOSE_CURLY),    KC_4,    KC_5,    KC_6,    S(KC_BSLS),
    S(KC_6), TD(TD_AT_SHARP),  S(KC_4),       TD(TD_HASH),      TD(TD_QUOTDOUBLE),      KC_0,                  KC_1,    KC_2,    KC_3,    S(KC_1),
                                                      KC_TRNS, KC_TRNS, KC_TRNS,     KC_TRNS, KC_TRNS, KC_TRNS
@@ -225,8 +225,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  */
 [ARROW] = LAYOUT_minimalist(
   // left hand
-   TG(COLE), KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,        KC_HOME, KC_PGDN,  KC_PGUP, KC_END, KC_TRNS, 
-   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,        KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, KC_TRNS, 
+   TG(COLE), KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,        KC_HOME, KC_PGDN,  KC_PGUP, KC_END, KC_F12, 
+   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,        KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, KC_HENK, 
    QK_BOOT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,       LGUI(KC_LEFT), LGUI(KC_DOWN), LGUI(KC_UP), LGUI(KC_RIGHT), KC_TRNS,
                       KC_TRNS, KC_TRNS, KC_TRNS,     KC_TRNS, KC_TRNS, KC_TRNS
 ),
