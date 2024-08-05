@@ -131,22 +131,93 @@ combo_t key_combos[] = {
 };
 
 
-void leader_start_user(void) {
-    // Do something when the leader key is pressed
-}
-
-void leader_end_user(void) {
-    bool succeed = false;
+void leader_on_windows(void) {
+    bool succeed = true;
     if (leader_sequence_one_key(KC_F)) {
         // Leader, f => Types the below string
-        succeed = true;
         SEND_STRING("QMK is awesome.");
+    }
+    else if (leader_sequence_one_key(KC_H)) {
+        tap_code16(LALT(KC_H));
+    }
+    else if (leader_sequence_one_key(KC_J)) {
+        tap_code16(LALT(KC_J));
+    }
+    else if (leader_sequence_one_key(KC_K)) {
+        tap_code16(LALT(KC_K));
+    }
+    else if (leader_sequence_one_key(KC_L)) {
+        tap_code16(LALT(KC_L));
+    }
+    else if (leader_sequence_one_key(KC_C)) {
+        set_oneshot_mods(MOD_BIT(KC_LCTL));
+    }
+    else {
+        succeed = false;
     }
 
     if (!succeed) {
         tap_code16(KC_F20);
     }
+
 }
+
+void leader_on_mac(void) {
+    bool succeed = true;
+    if (leader_sequence_one_key(KC_F)) {
+        // Leader, f => Types the below string
+        SEND_STRING("QMK is awesome.");
+    }
+    else if (leader_sequence_one_key(KC_H)) {
+        tap_code16(LSFT(LALT(KC_K)));
+    }
+    else if (leader_sequence_one_key(KC_J)) {
+        tap_code16(LSFT(LALT(KC_J)));
+    }
+    else if (leader_sequence_one_key(KC_K)) {
+        tap_code16(LSFT(LALT(KC_K)));
+    }
+    else if (leader_sequence_one_key(KC_L)) {
+        tap_code16(LSFT(LALT(KC_J)));
+    }
+    else if (leader_sequence_one_key(KC_C)) {
+        set_oneshot_mods(MOD_BIT(KC_LGUI));
+    }
+    else {
+        succeed = false;
+    }
+
+    if (!succeed) {
+        tap_code16(KC_F20);
+    }
+
+}
+
+
+void leader_start_user(void) {
+}
+
+void leader_end_user(void) {
+    switch (detected_host_os()) {
+        case OS_MACOS:
+            leader_on_mac();
+            break;
+        case OS_IOS:
+            leader_on_mac();
+            break;
+            break;
+        case OS_WINDOWS:
+            leader_on_windows();
+            break;
+        case OS_LINUX:
+            leader_on_windows();
+            break;
+        case OS_UNSURE:
+            leader_on_windows();
+            break;
+    }
+}
+
 
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
