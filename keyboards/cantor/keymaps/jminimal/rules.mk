@@ -4,3 +4,7 @@ COMMAND_ENABLE   = no  # Commands for debug and configuration
 UNICODE_ENABLE   = no  # Unicode
 SWAP_HANDS_ENABLE= no  # Allow swapping hands of keyboard
 RGB_ENABLE  = no
+OS_DETECTION_ENABLE = yes
+LEADER_ENABLE = yes
+REPEAT_KEY_ENABLE = yes
+DIGITIZER_ENABLE = yes

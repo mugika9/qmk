@@ -82,20 +82,31 @@ enum custom_keycodes {
 #else
   VRSN = SAFE_RANGE,
 #endif
-  RGB_SLD
+  RGB_SLD,
+  DIG0,
+  DIG1,
+  DIG2,
+  DIG3,
+  DIG4,
+  DIG5,
+  DIG6,
+  DIG7,
+  DIG8,
+  DIG9
 };
 
 
 enum myCombos {
     UJ_ENTER,
-    JK_ESCAPE,
+    JK_Y,
     RF_TAB,
     OI_ENTER,
     CDOT_ENTER,
-    OP_STAB,
     WE_ESCAPE,
     JM_DELETE,
-
+    SD_Q,
+    KL_P,
+    DF_T,
     // Colemak Variant
     /*TM_ENTER,*/
     /*NE_ESCAPE,*/
@@ -112,6 +123,9 @@ const uint16_t PROGMEM cdot_combo[] = {KC_COMM, KC_DOT, COMBO_END};
 const uint16_t PROGMEM op_combo[] = {KC_O, KC_P, COMBO_END};
 const uint16_t PROGMEM we_combo[] = {KC_W, KC_E, COMBO_END};
 const uint16_t PROGMEM jm_combo[] = {SCMDJ, SM, COMBO_END};
+const uint16_t PROGMEM sd_combo[] = {ALT_S, LOWD, COMBO_END};
+const uint16_t PROGMEM kl_combo[] = {LOWK, ALT_L, COMBO_END};
+const uint16_t PROGMEM df_combo[] = {LOWD, ARRF, COMBO_END};
 // Colemak
 /*const uint16_t PROGMEM tm_combo[] = {ARRT, SCMDN, COMBO_END};*/
 /*const uint16_t PROGMEM ne_combo[] = {SCMDN, LOWE, COMBO_END};*/
@@ -119,13 +133,15 @@ const uint16_t PROGMEM jm_combo[] = {SCMDJ, SM, COMBO_END};
 
 combo_t key_combos[] = {
   [UJ_ENTER] = COMBO(uj_combo, KC_ENT),
-  [JK_ESCAPE] = COMBO(jk_combo, KC_ESC),
+  [JK_Y] = COMBO(jk_combo, KC_Y),
   [RF_TAB] = COMBO(rf_combo, KC_TAB),
   [OI_ENTER] = COMBO(oi_combo, KC_ENT),
   [CDOT_ENTER] = COMBO(cdot_combo, KC_ENT),
-  [OP_STAB] = COMBO(op_combo, STAB),
   [WE_ESCAPE] = COMBO(we_combo, KC_ESC),
   [JM_DELETE] = COMBO(jm_combo, KC_DEL),
+  [SD_Q] = COMBO(sd_combo, KC_Q),
+  [KL_P] = COMBO(kl_combo, KC_P),
+  [DF_T] = COMBO(df_combo, KC_T),
   /*[TM_ENTER] = COMBO(tm_combo, KC_ENT),*/
   /*[NE_ESCAPE] = COMBO(ne_combo, KC_ESC),*/
 };
@@ -133,11 +149,7 @@ combo_t key_combos[] = {
 
 void leader_on_windows(void) {
     bool succeed = true;
-    if (leader_sequence_one_key(KC_F)) {
-        // Leader, f => Types the below string
-        SEND_STRING("QMK is awesome.");
-    }
-    else if (leader_sequence_one_key(KC_H)) {
+    if (leader_sequence_one_key(KC_H)) {
         tap_code16(LALT(KC_H));
     }
     else if (leader_sequence_one_key(KC_J)) {
@@ -149,9 +161,25 @@ void leader_on_windows(void) {
     else if (leader_sequence_one_key(KC_L)) {
         tap_code16(LALT(KC_L));
     }
-    else if (leader_sequence_one_key(KC_C)) {
+    else if (leader_sequence_one_key(KC_D)) {
         set_oneshot_mods(MOD_BIT(KC_LCTL));
     }
+    else if (leader_sequence_one_key(KC_F)) {
+        set_oneshot_mods(MOD_BIT(KC_LSFT) | MOD_BIT(KC_LCTL));
+    }
+    else if (leader_sequence_one_key(KC_Z)) {
+        tap_code16(LCTL(KC_Z));
+    }
+    else if (leader_sequence_one_key(KC_X)) {
+        tap_code16(LCTL(KC_X));
+    }
+    else if (leader_sequence_one_key(KC_C)) {
+        tap_code16(LCTL(KC_C));
+    }
+    else if (leader_sequence_one_key(KC_V)) {
+        tap_code16(LCTL(KC_V));
+    }
+
     else {
         succeed = false;
     }
@@ -162,13 +190,19 @@ void leader_on_windows(void) {
 
 }
 
+// Replay codes if no matching leader sequence
+const uint16_t PROGMEM replay_keys[] = {
+    KC_DOT,
+    KC_O,
+    KC_W,
+    KC_I
+};
+
+int replay_keys_length = sizeof(replay_keys) / sizeof(replay_keys[0]);
+
 void leader_on_mac(void) {
     bool succeed = true;
-    if (leader_sequence_one_key(KC_F)) {
-        // Leader, f => Types the below string
-        SEND_STRING("QMK is awesome.");
-    }
-    else if (leader_sequence_one_key(KC_H)) {
+    if (leader_sequence_one_key(KC_H)) {
         tap_code16(LSFT(LALT(KC_K)));
     }
     else if (leader_sequence_one_key(KC_J)) {
@@ -180,15 +214,38 @@ void leader_on_mac(void) {
     else if (leader_sequence_one_key(KC_L)) {
         tap_code16(LSFT(LALT(KC_J)));
     }
-    else if (leader_sequence_one_key(KC_C)) {
+    else if (leader_sequence_one_key(KC_D)) {
         set_oneshot_mods(MOD_BIT(KC_LGUI));
+    }
+    else if (leader_sequence_one_key(KC_F)) {
+        set_oneshot_mods(MOD_BIT(KC_LSFT) | MOD_BIT(KC_LGUI));
+    }
+    else if (leader_sequence_one_key(KC_Z)) {
+        tap_code16(LGUI(KC_Z));
+    }
+    else if (leader_sequence_one_key(KC_X)) {
+        tap_code16(LGUI(KC_X));
+    }
+    else if (leader_sequence_one_key(KC_C)) {
+        tap_code16(LGUI(KC_C));
+    }
+    else if (leader_sequence_one_key(KC_V)) {
+        tap_code16(LGUI(KC_V));
     }
     else {
         succeed = false;
-    }
+        int i;
+        for (i = 0; i < replay_keys_length; i++) {
+            if (leader_sequence_one_key(replay_keys[i])) {
+                tap_code16_delay(KC_F20, 100);
+                tap_code16(replay_keys[i]);
+                succeed = true;
+            }
+        }
 
-    if (!succeed) {
-        tap_code16(KC_F20);
+        if (!succeed) {
+            tap_code16(KC_F20);
+        }
     }
 
 }
@@ -326,10 +383,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [MOUSE] = LAYOUT_minimalist(
   // left hand
-   KC_TRNS, TG(MOUSE), TG(MOUSE), KC_TRNS, KC_TRNS,        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-   KC_TRNS, KC_TRNS, KC_BTN3, KC_TRNS, CMDBACK,        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-   QK_BOOT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,       KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-                      KC_TRNS, KC_BTN1, KC_BTN2,     KC_TRNS, KC_TRNS, KC_TRNS
+   KC_TRNS, TG(MOUSE), TG(MOUSE), KC_TRNS, KC_TRNS,        KC_TRNS, DIG7,    DIG8,    DIG9, KC_TRNS,
+   KC_TRNS, KC_TRNS, KC_BTN3, KC_TRNS, CMDBACK,            KC_TRNS, DIG4,    DIG5,    DIG6, KC_TRNS,
+   QK_BOOT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,            DIG0,    DIG1,    DIG2,    DIG3,    KC_TRNS,
+                      KC_TRNS, KC_BTN1, KC_BTN2,           KC_TRNS, KC_TRNS, KC_TRNS
 ),
 /* Keymap 2: Media and mouse keys
  *
@@ -354,9 +411,188 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  */
 };
 
+
+
+uint16_t last_key_pressed_time = 0;
+uint16_t last_shifted_time = 0;
+
+bool handle_key_repeat(uint16_t keycode) {
+    switch (keycode) {
+        case KC_T:
+            SEND_STRING("ion");
+            return true;
+        case ARRF:
+            SEND_STRING("un ");
+            return true;
+        default:
+            return false;
+
+    }
+}
+
+uint16_t dig_level = 0;
+float dig_origin_x = 0.0;
+float dig_origin_y = 0.0;
+
+void signal_draw_border(uint8_t quadrant) {
+    tap_code16_delay(KC_F20, 50);
+    tap_code16_delay(KC_S, 50);
+    tap_code16_delay(KC_L, 50);
+
+    switch (dig_level) {
+        case 0:
+            tap_code16_delay(KC_0, 50);
+            break;
+        case 1:
+            tap_code16_delay(KC_1, 50);
+            break;
+        case 2:
+            tap_code16_delay(KC_2, 50);
+            break;
+        case 3:
+            tap_code16_delay(KC_3, 50);
+            break;
+
+    }
+
+    tap_code16_delay(KC_F20, 50);
+    tap_code16_delay(KC_S, 50);
+    tap_code16_delay(KC_A, 50);
+
+    switch (quadrant) {
+        case 0:
+            tap_code16_delay(KC_0, 50);
+            break;
+        case 1:
+            tap_code16_delay(KC_1, 50);
+            break;
+        case 2:
+            tap_code16_delay(KC_2, 50);
+            break;
+        case 3:
+            tap_code16_delay(KC_3, 50);
+            break;
+        case 4:
+            tap_code16_delay(KC_4, 50);
+            break;
+        case 5:
+            tap_code16_delay(KC_5, 50);
+            break;
+        case 6:
+            tap_code16_delay(KC_6, 50);
+            break;
+        case 7:
+            tap_code16_delay(KC_7, 50);
+            break;
+        case 8:
+            tap_code16_delay(KC_8, 50);
+            break;
+        case 9:
+            tap_code16_delay(KC_9, 50);
+            break;
+    }
+
+}
+
+
+void dig_move_pointer(uint8_t quadrant) {
+    digitizer_in_range_on();
+    float x = (quadrant % 3) * 0.33 + 0.16;
+    float y = (quadrant / 3)  * 0.33 + 0.16;
+
+    // adjust according to level and origin
+    float ratio = 1.0;
+
+    switch (dig_level) {
+        case 0:
+            ratio = 1.0;
+            break;
+        case 1:
+            ratio = 3.0;
+            break;
+        case 2:
+            ratio = 9.0;
+            break;
+        case 3:
+            ratio = 27.0;
+            break;
+
+    }
+
+    x = dig_origin_x + (x / ratio);
+    y = dig_origin_y + (y / ratio);
+
+    // Update origin
+    dig_origin_x = x - (0.16 / ratio);
+    dig_origin_y = y - (0.16 / ratio);
+
+    dig_level += 1;
+
+    signal_draw_border(quadrant);
+    if (dig_level >= 4) {
+        dig_level = 0;
+        dig_origin_x = 0.0;
+        dig_origin_y = 0.0;
+    }
+
+
+
+    digitizer_set_position(x, y);
+}
+
+
+void handle_digitizer_keys(uint16_t keycode) {
+    switch (keycode) {
+        case DIG7:
+            dig_move_pointer(0);
+            break;
+        case DIG8:
+            dig_move_pointer(1);
+            break;
+        case DIG9:
+            dig_move_pointer(2);
+            break;
+        case DIG4:
+            dig_move_pointer(3);
+            break;
+        case DIG5:
+            dig_move_pointer(4);
+            break;
+        case DIG6:
+            dig_move_pointer(5);
+            break;
+        case DIG1:
+            dig_move_pointer(6);
+            break;
+        case DIG2:
+            dig_move_pointer(7);
+            break;
+        case DIG3:
+            dig_move_pointer(8);
+            break;
+        case DIG0:
+            dig_level = 0;
+            dig_origin_x = 0.0;
+            dig_origin_y = 0.0;
+    }
+}
+
+
+bool scln_emitted = false;
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (record->event.pressed) {
+        if (scln_emitted && record->event.time - last_key_pressed_time < 200 && ( record->event.time - last_shifted_time > 1000 || record->event.time - last_shifted_time < 0)) {
+            tap_code16(KC_BSPC);
+            tap_code16(KC_P);
+        }
+        scln_emitted = false;
+
         switch (keycode) {
+            case SSPACE:
+                if (!record->tap.count && record->event.pressed) {
+                    last_shifted_time = record->event.time;
+                }
+                return true;
             case VRSN:
                 SEND_STRING (QMK_KEYBOARD "/" QMK_KEYMAP " @ " QMK_VERSION);
                 return false;
@@ -366,20 +602,36 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                     return false;        // Return false to ignore further processing of key
                 }
                 break;
-            #ifdef RGBLIGHT_ENABLE
+            case C_SCLN:
+                if (record->tap.count && record->event.pressed) {
+                    uint16_t last_keycode = get_last_keycode();
+                    bool handled = false;
+                    if (record->event.time - last_key_pressed_time < 200) {
+                        handled = handle_key_repeat(last_keycode);
+                    }
+                    if (!handled) {
+                        tap_code16(KC_SCLN);
+                        scln_emitted = true;
+                    }
+                    return false;
+                }
+                break;
+#ifdef RGBLIGHT_ENABLE
             case RGB_SLD:
                 rgblight_mode(1);
                 return false;
-            #endif
+#endif
         }
+        handle_digitizer_keys(keycode);
     }
+    last_key_pressed_time = record->event.time;
     return true;
 }
 
 // Runs just one time when the keyboard initializes.
 void keyboard_post_init_user(void) {
 #ifdef RGBLIGHT_COLOR_LAYER_0
-  rgblight_setrgb(RGBLIGHT_COLOR_LAYER_0);
+    rgblight_setrgb(RGBLIGHT_COLOR_LAYER_0);
 #endif
 };
 
@@ -390,6 +642,7 @@ bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
         case C_O:
         case C_A:
         case C_SCLN:
+        case ALT_S:
         case LOWTAB:
             return false;
         default:
@@ -405,7 +658,6 @@ uint16_t get_combo_term(uint16_t index, combo_t *combo) {
         case WE_ESCAPE:
             return 0;
         case OI_ENTER:
-        case OP_STAB:
             return 1;
     }
 
