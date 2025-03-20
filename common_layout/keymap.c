@@ -611,7 +611,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                     }
                     if (!handled) {
                         tap_code16(KC_SCLN);
-                        scln_emitted = true;
+                        scln_emitted = !(get_mods() & MOD_MASK_SHIFT);
                     }
                     return false;
                 }
@@ -648,6 +648,11 @@ bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
         default:
             return true;
     }
+}
+
+void post_process_record_user(uint16_t keycode, keyrecord_t *record) {
+
+
 }
 
 
