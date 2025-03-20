@@ -115,17 +115,17 @@ enum myCombos {
 };
 uint16_t COMBO_LEN = COMBO_LENGTH;
 
-const uint16_t PROGMEM uj_combo[] = {KC_U, SCMDJ, COMBO_END};
-const uint16_t PROGMEM jk_combo[] = {LOWK, SCMDJ, COMBO_END};
-const uint16_t PROGMEM rf_combo[] = {KC_R, ARRF, COMBO_END};
-const uint16_t PROGMEM oi_combo[] = {KC_O, KC_I, COMBO_END};
-const uint16_t PROGMEM cdot_combo[] = {KC_COMM, KC_DOT, COMBO_END};
-const uint16_t PROGMEM op_combo[] = {KC_O, KC_P, COMBO_END};
-const uint16_t PROGMEM we_combo[] = {KC_W, KC_E, COMBO_END};
-const uint16_t PROGMEM jm_combo[] = {SCMDJ, SM, COMBO_END};
-const uint16_t PROGMEM sd_combo[] = {ALT_S, LOWD, COMBO_END};
-const uint16_t PROGMEM kl_combo[] = {LOWK, ALT_L, COMBO_END};
-const uint16_t PROGMEM df_combo[] = {LOWD, ARRF, COMBO_END};
+const uint16_t uj_combo[] PROGMEM = {KC_U, SCMDJ, COMBO_END};
+const uint16_t jk_combo[] PROGMEM = {LOWK, SCMDJ, COMBO_END};
+const uint16_t rf_combo[] PROGMEM = {KC_R, ARRF, COMBO_END};
+const uint16_t oi_combo[] PROGMEM = {KC_O, KC_I, COMBO_END};
+const uint16_t cdot_combo[] PROGMEM = {KC_COMM, KC_DOT, COMBO_END};
+const uint16_t op_combo[] PROGMEM = {KC_O, KC_P, COMBO_END};
+const uint16_t we_combo[] PROGMEM = {KC_W, KC_E, COMBO_END};
+const uint16_t jm_combo[] PROGMEM = {SCMDJ, SM, COMBO_END};
+const uint16_t sd_combo[] PROGMEM = {ALT_S, LOWD, COMBO_END};
+const uint16_t kl_combo[] PROGMEM = {LOWK, ALT_L, COMBO_END};
+const uint16_t df_combo[] PROGMEM = {LOWD, ARRF, COMBO_END};
 // Colemak
 /*const uint16_t PROGMEM tm_combo[] = {ARRT, SCMDN, COMBO_END};*/
 /*const uint16_t PROGMEM ne_combo[] = {SCMDN, LOWE, COMBO_END};*/
@@ -191,7 +191,7 @@ void leader_on_windows(void) {
 }
 
 // Replay codes if no matching leader sequence
-const uint16_t PROGMEM replay_keys[] = {
+const uint16_t replay_keys[] PROGMEM = {
     KC_DOT,
     KC_O,
     KC_W,
@@ -277,7 +277,7 @@ void leader_end_user(void) {
 
 
 
-const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
+const uint16_t keymaps[][MATRIX_ROWS][MATRIX_COLS] PROGMEM = {
 /* Keymap 0: Basic layer
  *
  * ,--------------------------------------------------.           ,--------------------------------------------------.
