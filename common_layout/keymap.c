@@ -415,6 +415,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 uint16_t last_key_pressed_time = 0;
 uint16_t last_shifted_time = 0;
+bool scln_emitted = false;
+bool was_shifted = false;
 
 bool handle_key_repeat(uint16_t keycode) {
     switch (keycode) {
@@ -578,14 +580,18 @@ void handle_digitizer_keys(uint16_t keycode) {
 }
 
 
-bool scln_emitted = false;
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (record->event.pressed) {
-        if (scln_emitted && record->event.time - last_key_pressed_time < 200 && ( record->event.time - last_shifted_time > 1000 || record->event.time - last_shifted_time < 0)) {
+        // Check if we need to replace a semicolon with p
+        if (scln_emitted && !was_shifted && 
+            record->event.time - last_key_pressed_time < 200) {
             tap_code16(KC_BSPC);
             tap_code16(KC_P);
         }
+        
+        // Reset the semicolon flag for new keypress
         scln_emitted = false;
+        was_shifted = false;
 
         switch (keycode) {
             case SSPACE:
@@ -610,8 +616,10 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                         handled = handle_key_repeat(last_keycode);
                     }
                     if (!handled) {
+                        // Check if shift is being held
+                        was_shifted = (get_mods() & MOD_MASK_SHIFT);
                         tap_code16(KC_SCLN);
-                        scln_emitted = !(get_mods() & MOD_MASK_SHIFT);
+                        scln_emitted = !was_shifted;
                     }
                     return false;
                 }
