@@ -34,6 +34,7 @@ tap_dance_action_t tap_dance_actions[] = {
   [TD_CLOSE_BRACKET] = ACTION_TAP_DANCE_DOUBLE(S(KC_0), S(KC_DOT)),
   [TD_CLOSE_CURLY] = ACTION_TAP_DANCE_DOUBLE(S(KC_RBRC), KC_RBRC),
   [TD_QUOTDOUBLE] = ACTION_TAP_DANCE_DOUBLE(KC_QUOT, KC_DQUO),
+    // I want to be able keyboard to output -- when pressing TD_HYPHEN 3 times ai!
   [TD_HYPHEN] = ACTION_TAP_DANCE_DOUBLE(KC_MINS, KC_UNDS),
   [TD_BACKSLASH] = ACTION_TAP_DANCE_DOUBLE(KC_SLSH, KC_BSLS),
   [TD_ESC_CAPS] = ACTION_TAP_DANCE_DOUBLE(KC_ESC, KC_CAPS),
@@ -583,12 +584,12 @@ void handle_digitizer_keys(uint16_t keycode) {
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (record->event.pressed) {
         // Check if we need to replace a semicolon with p
-        if (scln_emitted && !was_shifted && 
+        if (scln_emitted && !was_shifted &&
             record->event.time - last_key_pressed_time < 200) {
             tap_code16(KC_BSPC);
             tap_code16(KC_P);
         }
-        
+
         // Reset the semicolon flag for new keypress
         scln_emitted = false;
         was_shifted = false;
