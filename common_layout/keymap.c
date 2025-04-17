@@ -25,6 +25,35 @@ enum {
   TD_HEN = 11
 };
 
+// Custom tap dance handler for TD_HYPHEN
+void td_hyphen_finished (tap_dance_state_t *state, void *user_data) {
+  if (state->count == 1) {
+    tap_code(KC_MINS);
+  } else if (state->count == 2) {
+    tap_code(KC_UNDS);
+  } else if (state->count == 3) {
+    tap_code(KC_MINS);
+    tap_code(KC_MINS);
+  } else {
+    // Default to single tap action if more taps occur (or handle differently if needed)
+    tap_code(KC_MINS);
+  }
+}
+
+void td_hyphen_reset (tap_dance_state_t *state, void *user_data) {
+  // If the tap dance timed out, perform the action based on the final count
+  if (state->count == 1) {
+    tap_code(KC_MINS);
+  } else if (state->count == 2) {
+    tap_code(KC_UNDS);
+  } else if (state->count == 3) {
+    tap_code(KC_MINS);
+    tap_code(KC_MINS);
+  }
+  // Reset tap count otherwise the key essentially repeats
+  state->count = 0;
+}
+
 
 //Tap Dance Definitions
 tap_dance_action_t tap_dance_actions[] = {
@@ -34,8 +63,8 @@ tap_dance_action_t tap_dance_actions[] = {
   [TD_CLOSE_BRACKET] = ACTION_TAP_DANCE_DOUBLE(S(KC_0), S(KC_DOT)),
   [TD_CLOSE_CURLY] = ACTION_TAP_DANCE_DOUBLE(S(KC_RBRC), KC_RBRC),
   [TD_QUOTDOUBLE] = ACTION_TAP_DANCE_DOUBLE(KC_QUOT, KC_DQUO),
-    // I want to be able keyboard to output -- when pressing TD_HYPHEN 3 times ai!
-  [TD_HYPHEN] = ACTION_TAP_DANCE_DOUBLE(KC_MINS, KC_UNDS),
+  // Custom handler for hyphen/underscore/double-hyphen
+  [TD_HYPHEN] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, td_hyphen_finished, td_hyphen_reset),
   [TD_BACKSLASH] = ACTION_TAP_DANCE_DOUBLE(KC_SLSH, KC_BSLS),
   [TD_ESC_CAPS] = ACTION_TAP_DANCE_DOUBLE(KC_ESC, KC_CAPS),
   [TD_AT_SHARP] = ACTION_TAP_DANCE_DOUBLE(S(KC_2),S(KC_3)),
@@ -677,5 +706,3 @@ uint16_t get_combo_term(uint16_t index, combo_t *combo) {
 
     return COMBO_TERM;
 }
-
-
