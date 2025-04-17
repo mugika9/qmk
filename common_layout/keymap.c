@@ -41,15 +41,6 @@ void td_hyphen_finished (tap_dance_state_t *state, void *user_data) {
 }
 
 void td_hyphen_reset (tap_dance_state_t *state, void *user_data) {
-  // If the tap dance timed out, perform the action based on the final count
-  if (state->count == 1) {
-    tap_code(KC_MINS);
-  } else if (state->count == 2) {
-    tap_code16(KC_UNDS); // Use tap_code16 for keycodes with modifiers
-  } else if (state->count == 3) {
-    tap_code(KC_MINS);
-    tap_code(KC_MINS);
-  }
   // Reset tap count otherwise the key essentially repeats
   state->count = 0;
 }
