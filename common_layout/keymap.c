@@ -82,7 +82,7 @@ tap_dance_action_t tap_dance_actions[] = {
 #define SV MT(MOD_LSFT, KC_V)
 #define SM MT(MOD_RSFT, KC_M)
 #define FUNCZ LT(FUNC, KC_Z) // Changed from MT(MOD_LSFT, KC_Z)
-#define SSLSH MT(MOD_LSFT, KC_SLSH)
+#define FUNCSLSH LT(FUNC, KC_SLSH) // Changed from MT(MOD_LSFT, KC_SLSH)
 
 #define STAB S(KC_TAB)
 
@@ -325,7 +325,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
             // left hand
             KC_Q,        KC_W,          KC_E,    KC_R,    KC_T,                      KC_Y,    KC_U,    KC_I,    KC_O,              KC_P,
             C_A,         ALT_S,         LOWD,    ARRF,    KC_G,                      KC_H,    SCMDJ,   LOWK,   ALT_L,             C_SCLN,
-            FUNCZ,       KC_X,          KC_C,    SV,      KC_B,                      KC_N,     SM,    KC_COMM, KC_DOT,              SSLSH,
+            FUNCZ,       KC_X,          KC_C,    SV,      KC_B,                      KC_N,     SM,    KC_COMM, KC_DOT,              FUNCSLSH,
                                         KC_NO, CMDBACK,  LOWTAB,                     SSPACE, CMDALTS, KC_NO
             ),
 
