@@ -7,7 +7,8 @@ enum layers {
     COLE, // default layer
     SYMB, // symbols
     ARROW,
-    MOUSE // MOUSE
+    MOUSE, // MOUSE
+    FUNC // Function keys F1-F12
 };
 
 enum {
@@ -80,7 +81,7 @@ tap_dance_action_t tap_dance_actions[] = {
 #define SCMDJ MT(MOD_LSFT | MOD_LGUI, KC_J)
 #define SV MT(MOD_LSFT, KC_V)
 #define SM MT(MOD_RSFT, KC_M)
-#define SZ MT(MOD_LSFT, KC_Z)
+#define FUNCZ LT(FUNC, KC_Z) // Changed from MT(MOD_LSFT, KC_Z)
 #define SSLSH MT(MOD_LSFT, KC_SLSH)
 
 #define STAB S(KC_TAB)
@@ -324,7 +325,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
             // left hand
             KC_Q,        KC_W,          KC_E,    KC_R,    KC_T,                      KC_Y,    KC_U,    KC_I,    KC_O,              KC_P,
             C_A,         ALT_S,         LOWD,    ARRF,    KC_G,                      KC_H,    SCMDJ,   LOWK,   ALT_L,             C_SCLN,
-            SZ,        KC_X,          KC_C,    SV,      KC_B,                      KC_N,     SM,    KC_COMM, KC_DOT,              SSLSH,
+            FUNCZ,       KC_X,          KC_C,    SV,      KC_B,                      KC_N,     SM,    KC_COMM, KC_DOT,              SSLSH,
                                         KC_NO, CMDBACK,  LOWTAB,                     SSPACE, CMDALTS, KC_NO
             ),
 
@@ -409,6 +410,15 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    QK_BOOT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,            DIG0,    DIG1,    DIG2,    DIG3,    KC_TRNS,
                       KC_TRNS, KC_BTN1, KC_BTN2,           KC_TRNS, KC_TRNS, KC_TRNS
 ),
+
+[FUNC] = LAYOUT_minimalist(
+  // left hand
+   KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,             KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,
+   KC_F11,  KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,           KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_F12,
+   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,           KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+                      KC_TRNS, KC_TRNS, KC_TRNS,           KC_TRNS, KC_TRNS, KC_TRNS
+),
+
 /* Keymap 2: Media and mouse keys
  *
  * ,--------------------------------------------------.           ,--------------------------------------------------.
