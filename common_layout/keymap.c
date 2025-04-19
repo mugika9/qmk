@@ -33,7 +33,7 @@ void td_hyphen_finished (tap_dance_state_t *state, void *user_data) {
   } else if (state->count == 2) {
     tap_code16(KC_UNDS); // Use tap_code16 for keycodes with modifiers
   } else if (state->count == 3) {
-    tap_code(KC_MINS);
+    tap_code(KC_MINs);
     tap_code(KC_MINS);
   } else {
     // Default to single tap action if more taps occur (or handle differently if needed)
@@ -201,6 +201,9 @@ void leader_on_windows(void) {
     else if (leader_sequence_one_key(KC_V)) {
         tap_code16(LCTL(KC_V));
     }
+    else if (leader_sequence_one_key(KC_DOT)) {
+        tap_code16(KC_GRV); // Backtick
+    }
 
     else {
         succeed = false;
@@ -253,6 +256,9 @@ void leader_on_mac(void) {
     }
     else if (leader_sequence_one_key(KC_V)) {
         tap_code16(LGUI(KC_V));
+    }
+    else if (leader_sequence_one_key(KC_DOT)) {
+        tap_code16(KC_GRV); // Backtick
     }
     else {
         succeed = false;
@@ -365,7 +371,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  *                                 |Bright|Bright|      |       |      |Hue-  |Hue+  |
  *                                 |ness- |ness+ |------|       |------|      |      |
  *                                 |      |      |      |       |      |      |      |
- *                                 `--------------------'       `--------------------'
+                                 `--------------------'       `--------------------'
  */
 [SYMB] = LAYOUT_minimalist(
   // left hand
