@@ -33,7 +33,7 @@ void td_hyphen_finished (tap_dance_state_t *state, void *user_data) {
   } else if (state->count == 2) {
     tap_code16(KC_UNDS); // Use tap_code16 for keycodes with modifiers
   } else if (state->count == 3) {
-    tap_code(KC_MINs);
+    tap_code(KC_MINS);
     tap_code(KC_MINS);
   } else {
     // Default to single tap action if more taps occur (or handle differently if needed)
