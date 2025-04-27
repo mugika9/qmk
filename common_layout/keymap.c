@@ -206,6 +206,9 @@ void leader_on_windows(void) {
     else if (leader_sequence_one_key(KC_DOT)) {
         tap_code16(KC_GRV); // Backtick
     }
+    else if (leader_sequence_one_key(KC_I)) {
+        tap_code16(LCTL(KC_SPC)); // Backtick
+    }
 
     else {
         succeed = false;
