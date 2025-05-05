@@ -211,7 +211,6 @@ void leader_on_windows(void) {
     }
     else if (leader_sequence_two_keys(KC_T, KC_S)) {
         tap_code16(KC_PSCR);
-        succeed = true;
     }
     else {
         succeed = false;
