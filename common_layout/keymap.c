@@ -131,9 +131,8 @@ enum myCombos {
     SD_Q,
     KL_P,
     DF_T,
-    // Colemak Variant
-    /*TM_ENTER,*/
-    /*NE_ESCAPE,*/
+    JK_OSM,
+    DF_OSM,
 
     COMBO_LENGTH,
 };
@@ -150,10 +149,34 @@ const uint16_t PROGMEM jm_combo[] = {SCMDJ, SM, COMBO_END};
 const uint16_t PROGMEM sd_combo[] = {ALT_S, LOWD, COMBO_END};
 const uint16_t PROGMEM kl_combo[] = {LOWK, ALT_L, COMBO_END};
 const uint16_t PROGMEM df_combo[] = {LOWD, ARRF, COMBO_END};
+const uint16_t PROGMEM jk_osm_combo[] = {SCMDJ, LOWK, COMBO_END};
+const uint16_t PROGMEM df_osm_combo[] = {LOWD, ARRF, COMBO_END};
 // Colemak
 /*const uint16_t PROGMEM tm_combo[] = {ARRT, SCMDN, COMBO_END};*/
 /*const uint16_t PROGMEM ne_combo[] = {SCMDN, LOWE, COMBO_END};*/
 
+void process_osm_combo(void) {
+    switch (detected_host_os()) {
+        case OS_MACOS:
+        case OS_IOS:
+            set_oneshot_mods(MOD_BIT(KC_LGUI));
+            break;
+        case OS_WINDOWS:
+        case OS_LINUX:
+        case OS_UNSURE:
+        default:
+            set_oneshot_mods(MOD_BIT(KC_LCTL));
+            break;
+    }
+}
+
+void process_we_escape_combo(void) {
+    if (get_oneshot_mods() != 0) {
+        clear_oneshot_mods();
+    } else {
+        tap_code(KC_ESC);
+    }
+}
 
 combo_t key_combos[] = {
   [UJ_ENTER] = COMBO(uj_combo, KC_ENT),
@@ -161,11 +184,13 @@ combo_t key_combos[] = {
   [RF_TAB] = COMBO(rf_combo, KC_TAB),
   [OI_ENTER] = COMBO(oi_combo, KC_ENT),
   [CDOT_ENTER] = COMBO(cdot_combo, KC_ENT),
-  [WE_ESCAPE] = COMBO(we_combo, KC_ESC),
+  [WE_ESCAPE] = COMBO_ACTION(we_combo),
   [JM_DELETE] = COMBO(jm_combo, KC_DEL),
   [SD_Q] = COMBO(sd_combo, KC_GRV),
   [KL_P] = COMBO(kl_combo, KC_P),
   [DF_T] = COMBO(df_combo, KC_T),
+  [JK_OSM] = COMBO_ACTION(jk_osm_combo),
+  [DF_OSM] = COMBO_ACTION(df_osm_combo),
   /*[TM_ENTER] = COMBO(tm_combo, KC_ENT),*/
   /*[NE_ESCAPE] = COMBO(ne_combo, KC_ESC),*/
 };
@@ -699,6 +724,22 @@ bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
             return false;
         default:
             return true;
+    }
+}
+
+void process_combo_event(uint16_t combo_index, bool pressed) {
+    switch (combo_index) {
+        case JK_OSM:
+        case DF_OSM:
+            if (pressed) {
+                process_osm_combo();
+            }
+            break;
+        case WE_ESCAPE:
+            if (pressed) {
+                process_we_escape_combo();
+            }
+            break;
     }
 }
 
