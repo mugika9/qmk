@@ -78,7 +78,7 @@ tap_dance_action_t tap_dance_actions[] = {
 #define SSPACE MT(MOD_LSFT, KC_SPC)
 #define CMDALTS MT(MOD_LGUI, KC_F20)
 #define CMDBACK MT(MOD_LGUI, KC_BSPC)
-#define SCMDJ MT(MOD_LSFT | MOD_LGUI, KC_J)
+// SCMDJ defined as custom keycode below for OS-specific behavior
 #define SV MT(MOD_LSFT, KC_V)
 #define SM MT(MOD_RSFT, KC_M)
 #define LSFT_Z MT(MOD_LSFT, KC_Z) // Renamed from FUNCZ
@@ -107,6 +107,7 @@ enum custom_keycodes {
   VRSN = SAFE_RANGE,
 #endif
   RGB_SLD,
+  SCMDJ,  // Custom mod-tap for OS-specific Shift+Cmd/Ctrl behavior
   DIG0,
   DIG1,
   DIG2,
@@ -487,6 +488,10 @@ uint16_t last_shifted_time = 0;
 bool scln_emitted = false;
 bool was_shifted = false;
 
+// SCMDJ tap-hold state
+static uint16_t scmdj_timer = 0;
+static bool scmdj_is_held = false;
+
 bool handle_key_repeat(uint16_t keycode) {
     switch (keycode) {
         case KC_T:
@@ -650,6 +655,39 @@ void handle_digitizer_keys(uint16_t keycode) {
 
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    // Handle SCMDJ - OS-specific tap-hold behavior
+    if (keycode == SCMDJ) {
+        if (record->event.pressed) {
+            scmdj_timer = timer_read();
+            scmdj_is_held = false;
+        } else {
+            // Key released - determine if it was tap or hold
+            if (scmdj_is_held) {
+                // Was held - just unregister the mods
+                unregister_mods(MOD_BIT(KC_LSFT) | MOD_BIT(KC_LGUI) | MOD_BIT(KC_LCTL));
+            } else if (timer_elapsed(scmdj_timer) < TAPPING_TERM) {
+                // Was tapped - send J
+                tap_code(KC_J);
+            }
+            scmdj_timer = 0;
+        }
+        return false;
+    }
+
+    // If another key is pressed while SCMDJ is held, activate hold mode
+    if (scmdj_timer && !scmdj_is_held && record->event.pressed) {
+        scmdj_is_held = true;
+        switch (detected_host_os()) {
+            case OS_MACOS:
+            case OS_IOS:
+                register_mods(MOD_BIT(KC_LSFT) | MOD_BIT(KC_LGUI));
+                break;
+            default:  // Windows, Linux, or Unsure
+                register_mods(MOD_BIT(KC_LSFT) | MOD_BIT(KC_LCTL));
+                break;
+        }
+    }
+
     if (record->event.pressed) {
         // Check if we need to replace a semicolon with p
         if (scln_emitted && !was_shifted &&
