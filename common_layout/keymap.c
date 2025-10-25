@@ -491,6 +491,7 @@ bool was_shifted = false;
 // SCMDJ tap-hold state
 static uint16_t scmdj_timer = 0;
 static bool scmdj_is_held = false;
+static bool scmdj_is_repeating = false;
 
 bool handle_key_repeat(uint16_t keycode) {
     switch (keycode) {
@@ -655,27 +656,44 @@ void handle_digitizer_keys(uint16_t keycode) {
 
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    // Handle SCMDJ - OS-specific tap-hold behavior
+    // Handle SCMDJ - OS-specific tap-hold behavior with key repeat
     if (keycode == SCMDJ) {
         if (record->event.pressed) {
-            scmdj_timer = timer_read();
-            scmdj_is_held = false;
+            // Check if this is a repeat press (tap j, then tap/hold j again)
+            uint16_t last_keycode = get_last_keycode();
+            if (last_keycode == SCMDJ && record->event.time - last_key_pressed_time < 500) {
+                // This is a repeat - register J to allow OS key repeat
+                scmdj_is_repeating = true;
+                register_code(KC_J);
+            } else {
+                // First press - start tap-hold timer
+                scmdj_timer = timer_read();
+                scmdj_is_held = false;
+                scmdj_is_repeating = false;
+            }
+            // Update last_key_pressed_time for repeat detection
+            last_key_pressed_time = record->event.time;
         } else {
-            // Key released - determine if it was tap or hold
-            if (scmdj_is_held) {
-                // Was held - just unregister the mods
+            // Key released
+            if (scmdj_is_repeating) {
+                // Was repeating - unregister J
+                unregister_code(KC_J);
+                scmdj_is_repeating = false;
+            } else if (scmdj_is_held) {
+                // Was held as modifier - unregister the mods
                 unregister_mods(MOD_BIT(KC_LSFT) | MOD_BIT(KC_LGUI) | MOD_BIT(KC_LCTL));
             } else if (timer_elapsed(scmdj_timer) < TAPPING_TERM) {
                 // Was tapped - send J
                 tap_code(KC_J);
             }
             scmdj_timer = 0;
+            scmdj_is_held = false;
         }
         return false;
     }
 
-    // If another key is pressed while SCMDJ is held, activate hold mode
-    if (scmdj_timer && !scmdj_is_held && record->event.pressed) {
+    // If another key is pressed while SCMDJ is held (and not repeating), activate hold mode
+    if (scmdj_timer && !scmdj_is_held && !scmdj_is_repeating && record->event.pressed) {
         scmdj_is_held = true;
         switch (detected_host_os()) {
             case OS_MACOS:
