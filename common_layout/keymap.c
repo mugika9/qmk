@@ -445,9 +445,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 [MOUSE] = LAYOUT_minimalist(
   // left hand
    KC_TRNS, TG(MOUSE), TG(MOUSE), KC_TRNS, KC_TRNS,        KC_TRNS, DIG7,    DIG8,    DIG9, KC_TRNS,
-   KC_TRNS, KC_TRNS, KC_BTN3, KC_TRNS, CMDBACK,            KC_TRNS, DIG4,    DIG5,    DIG6, KC_TRNS,
+   KC_TRNS, KC_TRNS, MS_BTN3, KC_TRNS, CMDBACK,            KC_TRNS, DIG4,    DIG5,    DIG6, KC_TRNS,
    QK_BOOT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,            DIG0,    DIG1,    DIG2,    DIG3,    KC_TRNS,
-                      KC_TRNS, KC_BTN1, KC_BTN2,           KC_TRNS, KC_TRNS, KC_TRNS
+                      KC_TRNS, MS_BTN1, MS_BTN2,           KC_TRNS, KC_TRNS, KC_TRNS
 ),
 
 [FUNC] = LAYOUT_minimalist(
