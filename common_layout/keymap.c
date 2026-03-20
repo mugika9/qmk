@@ -188,7 +188,7 @@ combo_t key_combos[] = {
   [WE_ESCAPE] = COMBO_ACTION(we_combo),
   [JM_DELETE] = COMBO(jm_combo, KC_DEL),
   [SD_Q] = COMBO(sd_combo, KC_GRV),
-  [KL_P] = COMBO(kl_combo, KC_P),
+  [KL_P] = COMBO(kl_combo, KC_F20),
   [DF_T] = COMBO(df_combo, KC_T),
   [JK_OSM] = COMBO_ACTION(jk_osm_combo),
   [DF_OSM] = COMBO_ACTION(df_osm_combo),
@@ -492,6 +492,8 @@ bool was_shifted = false;
 static uint16_t scmdj_timer = 0;
 static bool scmdj_is_held = false;
 static bool scmdj_is_repeating = false;
+static bool scmdj_was_tapped = false;      // Track if last SCMDJ was a tap (for repeat detection)
+static uint16_t scmdj_tap_time = 0;        // When was the last J tap
 
 bool handle_key_repeat(uint16_t keycode) {
     switch (keycode) {
@@ -659,9 +661,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     // Handle SCMDJ - OS-specific tap-hold behavior with key repeat
     if (keycode == SCMDJ) {
         if (record->event.pressed) {
-            // Check if this is a repeat press (tap j, then tap/hold j again)
-            uint16_t last_keycode = get_last_keycode();
-            if (last_keycode == SCMDJ && record->event.time - last_key_pressed_time < 500) {
+            // Check if this is a repeat press (previous SCMDJ was a tap within 300ms)
+            if (scmdj_was_tapped && timer_elapsed(scmdj_tap_time) < 300) {
                 // This is a repeat - register J to allow OS key repeat
                 scmdj_is_repeating = true;
                 register_code(KC_J);
@@ -670,21 +671,26 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 scmdj_timer = timer_read();
                 scmdj_is_held = false;
                 scmdj_is_repeating = false;
+                scmdj_was_tapped = false;
             }
-            // Update last_key_pressed_time for repeat detection
-            last_key_pressed_time = record->event.time;
         } else {
             // Key released
             if (scmdj_is_repeating) {
                 // Was repeating - unregister J
                 unregister_code(KC_J);
                 scmdj_is_repeating = false;
+                // Mark as tapped so next quick press can also repeat
+                scmdj_was_tapped = true;
+                scmdj_tap_time = timer_read();
             } else if (scmdj_is_held) {
                 // Was held as modifier - unregister the mods
                 unregister_mods(MOD_BIT(KC_LSFT) | MOD_BIT(KC_LGUI) | MOD_BIT(KC_LCTL));
+                scmdj_was_tapped = false;  // Was a hold, not a tap
             } else if (timer_elapsed(scmdj_timer) < TAPPING_TERM) {
-                // Was tapped - send J
+                // Was tapped (quick release, no other key pressed) - send J
                 tap_code(KC_J);
+                scmdj_was_tapped = true;
+                scmdj_tap_time = timer_read();
             }
             scmdj_timer = 0;
             scmdj_is_held = false;
