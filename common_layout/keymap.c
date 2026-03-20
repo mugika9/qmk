@@ -108,16 +108,6 @@ enum custom_keycodes {
 #endif
   RGB_SLD,
   SCMDJ,  // Custom mod-tap for OS-specific Shift+Cmd/Ctrl behavior
-  DIG0,
-  DIG1,
-  DIG2,
-  DIG3,
-  DIG4,
-  DIG5,
-  DIG6,
-  DIG7,
-  DIG8,
-  DIG9
 };
 
 
@@ -444,9 +434,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [MOUSE] = LAYOUT_minimalist(
   // left hand
-   KC_TRNS, TG(MOUSE), TG(MOUSE), KC_TRNS, KC_TRNS,        KC_TRNS, DIG7,    DIG8,    DIG9, KC_TRNS,
-   KC_TRNS, KC_TRNS, MS_BTN3, KC_TRNS, CMDBACK,            KC_TRNS, DIG4,    DIG5,    DIG6, KC_TRNS,
-   QK_BOOT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,            DIG0,    DIG1,    DIG2,    DIG3,    KC_TRNS,
+   KC_TRNS, TG(MOUSE), TG(MOUSE), KC_TRNS, KC_TRNS,        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+   KC_TRNS, KC_TRNS, MS_BTN3, KC_TRNS, CMDBACK,            KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+   QK_BOOT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,            KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
                       KC_TRNS, MS_BTN1, MS_BTN2,           KC_TRNS, KC_TRNS, KC_TRNS
 ),
 
@@ -508,154 +498,6 @@ bool handle_key_repeat(uint16_t keycode) {
 
     }
 }
-
-uint16_t dig_level = 0;
-float dig_origin_x = 0.0;
-float dig_origin_y = 0.0;
-
-void signal_draw_border(uint8_t quadrant) {
-    tap_code16_delay(KC_F20, 50);
-    tap_code16_delay(KC_S, 50);
-    tap_code16_delay(KC_L, 50);
-
-    switch (dig_level) {
-        case 0:
-            tap_code16_delay(KC_0, 50);
-            break;
-        case 1:
-            tap_code16_delay(KC_1, 50);
-            break;
-        case 2:
-            tap_code16_delay(KC_2, 50);
-            break;
-        case 3:
-            tap_code16_delay(KC_3, 50);
-            break;
-
-    }
-
-    tap_code16_delay(KC_F20, 50);
-    tap_code16_delay(KC_S, 50);
-    tap_code16_delay(KC_A, 50);
-
-    switch (quadrant) {
-        case 0:
-            tap_code16_delay(KC_0, 50);
-            break;
-        case 1:
-            tap_code16_delay(KC_1, 50);
-            break;
-        case 2:
-            tap_code16_delay(KC_2, 50);
-            break;
-        case 3:
-            tap_code16_delay(KC_3, 50);
-            break;
-        case 4:
-            tap_code16_delay(KC_4, 50);
-            break;
-        case 5:
-            tap_code16_delay(KC_5, 50);
-            break;
-        case 6:
-            tap_code16_delay(KC_6, 50);
-            break;
-        case 7:
-            tap_code16_delay(KC_7, 50);
-            break;
-        case 8:
-            tap_code16_delay(KC_8, 50);
-            break;
-        case 9:
-            tap_code16_delay(KC_9, 50);
-            break;
-    }
-
-}
-
-
-void dig_move_pointer(uint8_t quadrant) {
-    digitizer_in_range_on();
-    float x = (quadrant % 3) * 0.33 + 0.16;
-    float y = (quadrant / 3)  * 0.33 + 0.16;
-
-    // adjust according to level and origin
-    float ratio = 1.0;
-
-    switch (dig_level) {
-        case 0:
-            ratio = 1.0;
-            break;
-        case 1:
-            ratio = 3.0;
-            break;
-        case 2:
-            ratio = 9.0;
-            break;
-        case 3:
-            ratio = 27.0;
-            break;
-
-    }
-
-    x = dig_origin_x + (x / ratio);
-    y = dig_origin_y + (y / ratio);
-
-    // Update origin
-    dig_origin_x = x - (0.16 / ratio);
-    dig_origin_y = y - (0.16 / ratio);
-
-    dig_level += 1;
-
-    signal_draw_border(quadrant);
-    if (dig_level >= 4) {
-        dig_level = 0;
-        dig_origin_x = 0.0;
-        dig_origin_y = 0.0;
-    }
-
-
-
-    digitizer_set_position(x, y);
-}
-
-
-void handle_digitizer_keys(uint16_t keycode) {
-    switch (keycode) {
-        case DIG7:
-            dig_move_pointer(0);
-            break;
-        case DIG8:
-            dig_move_pointer(1);
-            break;
-        case DIG9:
-            dig_move_pointer(2);
-            break;
-        case DIG4:
-            dig_move_pointer(3);
-            break;
-        case DIG5:
-            dig_move_pointer(4);
-            break;
-        case DIG6:
-            dig_move_pointer(5);
-            break;
-        case DIG1:
-            dig_move_pointer(6);
-            break;
-        case DIG2:
-            dig_move_pointer(7);
-            break;
-        case DIG3:
-            dig_move_pointer(8);
-            break;
-        case DIG0:
-            dig_level = 0;
-            dig_origin_x = 0.0;
-            dig_origin_y = 0.0;
-    }
-}
-
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     // Handle SCMDJ - OS-specific tap-hold behavior with key repeat
@@ -761,7 +603,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 return false;
 #endif
         }
-        handle_digitizer_keys(keycode);
     }
     last_key_pressed_time = record->event.time;
     return true;
