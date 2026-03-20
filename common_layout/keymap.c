@@ -4,7 +4,6 @@
 
 enum layers {
     BASE, // default layer
-    COLE, // default layer
     SYMB, // symbols
     ARROW,
     MOUSE, // MOUSE
@@ -88,18 +87,6 @@ tap_dance_action_t tap_dance_actions[] = {
 
 #define STAB S(KC_TAB)
 
-/* For Colemak  */
-#define ALT_R MT(MOD_LALT, KC_R)
-#define LOWS LT(SYMB, KC_S)
-#define ARRT LT(ARROW, KC_T)
-#define SD MT(MOD_LSFT, KC_D)
-
-#define SH MT(MOD_RSFT, KC_H)
-#define SCMDN MT(MOD_LSFT | MOD_LGUI, KC_N)
-#define LOWE LT(SYMB, KC_E)
-#define ALT_I MT(MOD_LALT, KC_I)
-#define C_O MT(MOD_RCTL, KC_O)
-
 enum custom_keycodes {
 #ifdef ORYX_CONFIGURATOR
   VRSN = EZ_SAFE_RANGE,
@@ -142,9 +129,6 @@ const uint16_t PROGMEM kl_combo[] = {LOWK, ALT_L, COMBO_END};
 const uint16_t PROGMEM df_combo[] = {LOWD, ARRF, COMBO_END};
 const uint16_t PROGMEM jk_osm_combo[] = {SCMDJ, LOWK, COMBO_END};
 const uint16_t PROGMEM df_osm_combo[] = {LOWD, ARRF, COMBO_END};
-// Colemak
-/*const uint16_t PROGMEM tm_combo[] = {ARRT, SCMDN, COMBO_END};*/
-/*const uint16_t PROGMEM ne_combo[] = {SCMDN, LOWE, COMBO_END};*/
 
 void process_osm_combo(void) {
     switch (detected_host_os()) {
@@ -362,13 +346,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 
 
-    [COLE] = LAYOUT_minimalist(
-            // left hand
-            KC_Q,        KC_W,          KC_F,    KC_P,    KC_B,              KC_J,    KC_L,    KC_U,    KC_Y,    KC_SCLN,
-            C_A,         ALT_R,         LOWS,    ARRT,    KC_G,              KC_M,    SCMDN,   LOWE,   ALT_I,    C_O,
-            LSFT_Z,      FUNCX,         KC_C,    SD,      KC_V,              KC_K,     SH,    KC_COMM, FUNCDOT,           LSFT_SLSH,
-                                        KC_NO, CMDBACK,  LOWTAB,                     SSPACE, CMDALTS, KC_NO
-            ),
 
 
 
@@ -426,7 +403,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  */
 [ARROW] = LAYOUT_minimalist(
   // left hand
-   TG(COLE), KC_TRNS, TG(MOUSE), KC_TRNS, KC_TRNS,        KC_HOME, KC_PGDN,  KC_PGUP, KC_END, KC_F12,
+   KC_TRNS, KC_TRNS, TG(MOUSE), KC_TRNS, KC_TRNS,        KC_HOME, KC_PGDN,  KC_PGUP, KC_END, KC_F12,
    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,        KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, KC_INT4,
    QK_BOOT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,       LGUI(KC_LEFT), LGUI(KC_DOWN), LGUI(KC_UP), LGUI(KC_RIGHT), KC_TRNS,
                       KC_TRNS, KC_TRNS, KC_TRNS,     KC_TRNS, KC_TRNS, KC_TRNS
