@@ -80,15 +80,9 @@ static void leader_on_mac(void) {
 void leader_start_user(void) {}
 
 void leader_end_user(void) {
-    switch (detected_host_os()) {
-        case OS_MACOS:
-        case OS_IOS:
-            leader_on_mac();
-            break;
-        case OS_WINDOWS:
-        case OS_LINUX:
-        case OS_UNSURE:
-            leader_on_windows();
-            break;
+    if (is_mac()) {
+        leader_on_mac();
+    } else {
+        leader_on_windows();
     }
 }

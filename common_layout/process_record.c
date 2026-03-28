@@ -3,13 +3,6 @@ static uint16_t last_shifted_time     = 0;
 static bool     scln_emitted          = false;
 static bool     was_shifted           = false;
 
-// SCMDJ tap-hold state
-static uint16_t scmdj_timer        = 0;
-static bool     scmdj_is_held      = false;
-static bool     scmdj_is_repeating = false;
-static bool     scmdj_was_tapped   = false;
-static uint16_t scmdj_tap_time     = 0;
-
 static bool handle_key_repeat(uint16_t keycode) {
     switch (keycode) {
         case KC_T:  SEND_STRING("ion"); return true;
@@ -19,52 +12,6 @@ static bool handle_key_repeat(uint16_t keycode) {
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    // Handle SCMDJ - OS-specific tap-hold with key repeat
-    if (keycode == SCMDJ) {
-        if (record->event.pressed) {
-            if (scmdj_was_tapped && timer_elapsed(scmdj_tap_time) < 300) {
-                scmdj_is_repeating = true;
-                register_code(KC_J);
-            } else {
-                scmdj_timer        = timer_read();
-                scmdj_is_held      = false;
-                scmdj_is_repeating = false;
-                scmdj_was_tapped   = false;
-            }
-        } else {
-            if (scmdj_is_repeating) {
-                unregister_code(KC_J);
-                scmdj_is_repeating = false;
-                scmdj_was_tapped   = true;
-                scmdj_tap_time     = timer_read();
-            } else if (scmdj_is_held) {
-                unregister_mods(MOD_BIT(KC_LSFT) | MOD_BIT(KC_LGUI) | MOD_BIT(KC_LCTL));
-                scmdj_was_tapped = false;
-            } else if (timer_elapsed(scmdj_timer) < TAPPING_TERM) {
-                tap_code(KC_J);
-                scmdj_was_tapped = true;
-                scmdj_tap_time   = timer_read();
-            }
-            scmdj_timer   = 0;
-            scmdj_is_held = false;
-        }
-        return false;
-    }
-
-    // Activate SCMDJ hold mode when another key is pressed while it's held
-    if (scmdj_timer && !scmdj_is_held && !scmdj_is_repeating && record->event.pressed) {
-        scmdj_is_held = true;
-        switch (detected_host_os()) {
-            case OS_MACOS:
-            case OS_IOS:
-                register_mods(MOD_BIT(KC_LSFT) | MOD_BIT(KC_LGUI));
-                break;
-            default:
-                register_mods(MOD_BIT(KC_LSFT) | MOD_BIT(KC_LCTL));
-                break;
-        }
-    }
-
     if (record->event.pressed) {
         // Replace a quick semicolon with P if typed fast enough
         if (scln_emitted && !was_shifted && record->event.time - last_key_pressed_time < 200) {
@@ -134,3 +81,21 @@ bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
 }
 
 void post_process_record_user(uint16_t keycode, keyrecord_t *record) {}
+
+bool process_detected_host_os_user(os_variant_t detected_os) {
+    switch (detected_os) {
+        case OS_MACOS:
+        case OS_IOS:
+            default_layer_set((layer_state_t)1 << BASE_MAC);
+            break;
+        case OS_WINDOWS:
+            default_layer_set((layer_state_t)1 << BASE_WIN);
+            break;
+        case OS_LINUX:
+        case OS_UNSURE:
+        default:
+            default_layer_set((layer_state_t)1 << BASE_LIN);
+            break;
+    }
+    return true;
+}

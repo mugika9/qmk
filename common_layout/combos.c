@@ -1,47 +1,44 @@
 enum myCombos {
-    UJ_ENTER,
-    JK_Y,
+    UJ_ENTER_MAC, UJ_ENTER_WIN,
+    JK_Y_MAC, JK_Y_WIN,
     RF_TAB,
     OI_ENTER,
     CDOT_ENTER,
     WE_ESCAPE,
-    JM_DELETE,
+    JM_DELETE_MAC, JM_DELETE_WIN,
     SD_Q,
     KL_P,
     DF_T,
-    JK_OSM,
+    JK_OSM_MAC, JK_OSM_WIN,
     DF_OSM,
 
     COMBO_LENGTH,
 };
 uint16_t COMBO_LEN = COMBO_LENGTH;
 
-const uint16_t PROGMEM uj_combo[]     = {KC_U, SCMDJ, COMBO_END};
-const uint16_t PROGMEM jk_combo[]     = {LOWK, SCMDJ, COMBO_END};
-const uint16_t PROGMEM rf_combo[]     = {KC_R, ARRF, COMBO_END};
-const uint16_t PROGMEM oi_combo[]     = {KC_O, KC_I, COMBO_END};
-const uint16_t PROGMEM cdot_combo[]   = {KC_COMM, KC_DOT, COMBO_END};
-const uint16_t PROGMEM op_combo[]     = {KC_O, KC_P, COMBO_END};
-const uint16_t PROGMEM we_combo[]     = {KC_W, KC_E, COMBO_END};
-const uint16_t PROGMEM jm_combo[]     = {SCMDJ, SM, COMBO_END};
-const uint16_t PROGMEM sd_combo[]     = {ALT_S, LOWD, COMBO_END};
-const uint16_t PROGMEM kl_combo[]     = {LOWK, ALT_L, COMBO_END};
-const uint16_t PROGMEM df_combo[]     = {LOWD, ARRF, COMBO_END};
-const uint16_t PROGMEM jk_osm_combo[] = {SCMDJ, LOWK, COMBO_END};
-const uint16_t PROGMEM df_osm_combo[] = {LOWD, ARRF, COMBO_END};
+const uint16_t PROGMEM uj_mac_combo[]     = {KC_U, SCMDJ_MAC, COMBO_END};
+const uint16_t PROGMEM uj_win_combo[]     = {KC_U, SCMDJ_WIN, COMBO_END};
+const uint16_t PROGMEM jk_mac_combo[]     = {LOWK, SCMDJ_MAC, COMBO_END};
+const uint16_t PROGMEM jk_win_combo[]     = {LOWK, SCMDJ_WIN, COMBO_END};
+const uint16_t PROGMEM rf_combo[]         = {KC_R, ARRF, COMBO_END};
+const uint16_t PROGMEM oi_combo[]         = {KC_O, KC_I, COMBO_END};
+const uint16_t PROGMEM cdot_combo[]       = {KC_COMM, KC_DOT, COMBO_END};
+const uint16_t PROGMEM op_combo[]         = {KC_O, KC_P, COMBO_END};
+const uint16_t PROGMEM we_combo[]         = {KC_W, KC_E, COMBO_END};
+const uint16_t PROGMEM jm_mac_combo[]     = {SCMDJ_MAC, SM, COMBO_END};
+const uint16_t PROGMEM jm_win_combo[]     = {SCMDJ_WIN, SM, COMBO_END};
+const uint16_t PROGMEM sd_combo[]         = {ALT_S, LOWD, COMBO_END};
+const uint16_t PROGMEM kl_combo[]         = {LOWK, ALT_L, COMBO_END};
+const uint16_t PROGMEM df_combo[]         = {LOWD, ARRF, COMBO_END};
+const uint16_t PROGMEM jk_osm_mac_combo[] = {SCMDJ_MAC, LOWK, COMBO_END};
+const uint16_t PROGMEM jk_osm_win_combo[] = {SCMDJ_WIN, LOWK, COMBO_END};
+const uint16_t PROGMEM df_osm_combo[]     = {LOWD, ARRF, COMBO_END};
 
 static void process_osm_combo(void) {
-    switch (detected_host_os()) {
-        case OS_MACOS:
-        case OS_IOS:
-            set_oneshot_mods(MOD_BIT(KC_LGUI));
-            break;
-        case OS_WINDOWS:
-        case OS_LINUX:
-        case OS_UNSURE:
-        default:
-            set_oneshot_mods(MOD_BIT(KC_LCTL));
-            break;
+    if (is_mac()) {
+        set_oneshot_mods(MOD_BIT(KC_LGUI));
+    } else {
+        set_oneshot_mods(MOD_BIT(KC_LCTL));
     }
 }
 
@@ -54,23 +51,28 @@ static void process_we_escape_combo(void) {
 }
 
 combo_t key_combos[] = {
-    [UJ_ENTER]   = COMBO(uj_combo, KC_ENT),
-    [JK_Y]       = COMBO(jk_combo, KC_Y),
-    [RF_TAB]     = COMBO(rf_combo, KC_TAB),
-    [OI_ENTER]   = COMBO(oi_combo, KC_ENT),
-    [CDOT_ENTER] = COMBO(cdot_combo, KC_ENT),
-    [WE_ESCAPE]  = COMBO_ACTION(we_combo),
-    [JM_DELETE]  = COMBO(jm_combo, KC_DEL),
-    [SD_Q]       = COMBO(sd_combo, KC_GRV),
-    [KL_P]       = COMBO(kl_combo, KC_F20),
-    [DF_T]       = COMBO(df_combo, KC_T),
-    [JK_OSM]     = COMBO_ACTION(jk_osm_combo),
-    [DF_OSM]     = COMBO_ACTION(df_osm_combo),
+    [UJ_ENTER_MAC]  = COMBO(uj_mac_combo, KC_ENT),
+    [UJ_ENTER_WIN]  = COMBO(uj_win_combo, KC_ENT),
+    [JK_Y_MAC]      = COMBO(jk_mac_combo, KC_Y),
+    [JK_Y_WIN]      = COMBO(jk_win_combo, KC_Y),
+    [RF_TAB]        = COMBO(rf_combo, KC_TAB),
+    [OI_ENTER]      = COMBO(oi_combo, KC_ENT),
+    [CDOT_ENTER]    = COMBO(cdot_combo, KC_ENT),
+    [WE_ESCAPE]     = COMBO_ACTION(we_combo),
+    [JM_DELETE_MAC] = COMBO(jm_mac_combo, KC_DEL),
+    [JM_DELETE_WIN] = COMBO(jm_win_combo, KC_DEL),
+    [SD_Q]          = COMBO(sd_combo, KC_GRV),
+    [KL_P]          = COMBO(kl_combo, KC_F20),
+    [DF_T]          = COMBO(df_combo, KC_T),
+    [JK_OSM_MAC]    = COMBO_ACTION(jk_osm_mac_combo),
+    [JK_OSM_WIN]    = COMBO_ACTION(jk_osm_win_combo),
+    [DF_OSM]        = COMBO_ACTION(df_osm_combo),
 };
 
 void process_combo_event(uint16_t combo_index, bool pressed) {
     switch (combo_index) {
-        case JK_OSM:
+        case JK_OSM_MAC:
+        case JK_OSM_WIN:
         case DF_OSM:
             if (pressed) process_osm_combo();
             break;

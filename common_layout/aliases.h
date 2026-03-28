@@ -1,12 +1,26 @@
 #pragma once
 
 enum layers {
-    BASE,
-    SYMB,
-    ARROW,
-    MOUSE,
-    FUNC
+    BASE_MAC,  // 0 — active when macOS/iOS detected
+    BASE_WIN,  // 1 — active when Windows detected
+    BASE_LIN,  // 2 — active when Linux/unknown detected
+    SYMB,      // 3
+    ARROW,     // 4
+    MOUSE,     // 5
+    FUNC       // 6
 };
+
+static inline bool is_mac(void) {
+    return default_layer_state & ((layer_state_t)1 << BASE_MAC);
+}
+
+static inline bool is_win(void) {
+    return default_layer_state & ((layer_state_t)1 << BASE_WIN);
+}
+
+static inline bool is_lin(void) {
+    return default_layer_state & ((layer_state_t)1 << BASE_LIN);
+}
 
 enum custom_keycodes {
 #ifdef ORYX_CONFIGURATOR
@@ -15,8 +29,10 @@ enum custom_keycodes {
     VRSN = SAFE_RANGE,
 #endif
     RGB_SLD,
-    SCMDJ,  // Custom mod-tap for OS-specific Shift+Cmd/Ctrl behavior
 };
+
+#define SCMDJ_MAC MT(MOD_LSFT | MOD_LGUI, KC_J)
+#define SCMDJ_WIN MT(MOD_LSFT | MOD_LCTL, KC_J)
 
 #define CTAB      MT(MOD_LCTL, KC_TAB)
 #define LOWTAB    LT(SYMB, KC_TAB)

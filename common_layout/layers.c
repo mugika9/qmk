@@ -1,6 +1,6 @@
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
-// BASE
+// BASE_MAC / BASE_WIN / BASE_LIN
 // ┌────────┬────────┬────────┬────────┬────────┐   ┌────────┬────────┬────────┬────────┬────────┐
 // │   Q    │   W    │   E    │   R    │   T    │   │   Y    │   U    │   I    │   O    │   P    │
 // ├────────┼────────┼────────┼────────┼────────┤   ├────────┼────────┼────────┼────────┼────────┤
@@ -11,11 +11,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //                   ┌────────┬────────┬────────┐   ┌────────┬────────┬────────┐
 //                   │  ____  │GUI/BSP │SYM/TAB │   │SFT/SPC │LEADER  │  ____  │
 //                   └────────┴────────┴────────┘   └────────┴────────┴────────┘
-[BASE] = LAYOUT_minimalist(
-    KC_Q,   KC_W,   KC_E,   KC_R,     KC_T,       KC_Y,   KC_U,     KC_I,     KC_O,    KC_P,
-    C_A,    ALT_S,  LOWD,   ARRF,     KC_G,       KC_H,   SCMDJ,    LOWK,     ALT_L,   C_SCLN,
-    LSFT_Z, FUNCX,  KC_C,   SV,       KC_B,       KC_N,   SM,       KC_COMM,  FUNCDOT, LSFT_SLSH,
-                    KC_NO,  CMDBACK,  LOWTAB,     SSPACE, CMDALTS,  KC_NO
+[BASE_MAC] = LAYOUT_minimalist(
+    KC_Q,   KC_W,   KC_E,   KC_R,     KC_T,       KC_Y,   KC_U,      KC_I,     KC_O,    KC_P,
+    C_A,    ALT_S,  LOWD,   ARRF,     KC_G,       KC_H,   SCMDJ_MAC, LOWK,     ALT_L,   C_SCLN,
+    LSFT_Z, FUNCX,  KC_C,   SV,       KC_B,       KC_N,   SM,        KC_COMM,  FUNCDOT, LSFT_SLSH,
+                    KC_NO,  CMDBACK,  LOWTAB,     SSPACE, CMDALTS,   KC_NO
+),
+[BASE_WIN] = LAYOUT_minimalist(
+    KC_Q,   KC_W,   KC_E,   KC_R,     KC_T,       KC_Y,   KC_U,      KC_I,     KC_O,    KC_P,
+    C_A,    ALT_S,  LOWD,   ARRF,     KC_G,       KC_H,   SCMDJ_WIN, LOWK,     ALT_L,   C_SCLN,
+    LSFT_Z, FUNCX,  KC_C,   SV,       KC_B,       KC_N,   SM,        KC_COMM,  FUNCDOT, LSFT_SLSH,
+                    KC_NO,  CMDBACK,  LOWTAB,     SSPACE, CMDALTS,   KC_NO
+),
+[BASE_LIN] = LAYOUT_minimalist(
+    KC_Q,   KC_W,   KC_E,   KC_R,     KC_T,       KC_Y,   KC_U,      KC_I,     KC_O,    KC_P,
+    C_A,    ALT_S,  LOWD,   ARRF,     KC_G,       KC_H,   SCMDJ_WIN, LOWK,     ALT_L,   C_SCLN,
+    LSFT_Z, FUNCX,  KC_C,   SV,       KC_B,       KC_N,   SM,        KC_COMM,  FUNCDOT, LSFT_SLSH,
+                    KC_NO,  CMDBACK,  LOWTAB,     SSPACE, CMDALTS,   KC_NO
 ),
 
 // SYMB
