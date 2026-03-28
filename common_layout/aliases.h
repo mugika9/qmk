@@ -20,8 +20,8 @@ enum custom_keycodes {
 
 #define CTAB      MT(MOD_LCTL, KC_TAB)
 #define LOWTAB    LT(SYMB, KC_TAB)
-#define LOWK      LT(SYMB, KC_K)
-#define LOWD      LT(SYMB, KC_D)
+#define LOWK      MT(MOD_LGUI, KC_K)
+#define LOWD      MT(MOD_LGUI, KC_D)
 #define ARRF      LT(ARROW, KC_F)
 #define ALT_S     MT(MOD_LALT, KC_S)
 #define ALT_L     MT(MOD_LALT, KC_L)
