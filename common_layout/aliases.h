@@ -29,6 +29,9 @@ enum custom_keycodes {
     VRSN = SAFE_RANGE,
 #endif
     RGB_SLD,
+    OS_MAC,
+    OS_WIN,
+    OS_LIN,
 };
 
 #define SCMDJ_MAC MT(MOD_LSFT | MOD_LGUI, KC_J)

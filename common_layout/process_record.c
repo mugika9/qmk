@@ -30,6 +30,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             case VRSN:
                 SEND_STRING(QMK_KEYBOARD "/" QMK_KEYMAP " @ " QMK_VERSION);
                 return false;
+            case OS_MAC:
+                default_layer_set((layer_state_t)1 << BASE_MAC);
+                return false;
+            case OS_WIN:
+                default_layer_set((layer_state_t)1 << BASE_WIN);
+                return false;
+            case OS_LIN:
+                default_layer_set((layer_state_t)1 << BASE_LIN);
+                return false;
             case CMDALTS:
                 if (record->tap.count) {
                     leader_start();
@@ -92,9 +101,11 @@ bool process_detected_host_os_user(os_variant_t detected_os) {
             default_layer_set((layer_state_t)1 << BASE_WIN);
             break;
         case OS_LINUX:
+            default_layer_set((layer_state_t)1 << BASE_LIN);
+            break;
         case OS_UNSURE:
         default:
-            default_layer_set((layer_state_t)1 << BASE_LIN);
+            default_layer_set((layer_state_t)1 << BASE_MAC);
             break;
     }
     return true;

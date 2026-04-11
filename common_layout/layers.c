@@ -54,7 +54,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 // ├────────┼────────┼────────┼────────┼────────┤   ├────────┼────────┼────────┼────────┼────────┤
 // │  trns  │  trns  │  trns  │  trns  │  trns  │   │  LEFT  │  DOWN  │   UP   │ RIGHT  │  INT4  │
 // ├────────┼────────┼────────┼────────┼────────┤   ├────────┼────────┼────────┼────────┼────────┤
-// │  BOOT  │  trns  │  trns  │  trns  │  trns  │   │ G(LEFT)│ G(DOWN)│  G(UP) │G(RIGHT)│  trns  │
+// │  BOOT  │ OS_MAC │ OS_WIN │ OS_LIN │  trns  │   │ G(LEFT)│ G(DOWN)│  G(UP) │G(RIGHT)│  trns  │
 // └────────┴────────┴────────┴────────┴────────┘   └────────┴────────┴────────┴────────┴────────┘
 //                   ┌────────┬────────┬────────┐   ┌────────┬────────┬────────┐
 //                   │  trns  │  trns  │  trns  │   │  trns  │  trns  │  trns  │
@@ -62,7 +62,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 [ARROW] = LAYOUT_minimalist(
     KC_TRNS, KC_TRNS, TG(MOUSE),  KC_TRNS, KC_TRNS,      KC_HOME,       KC_PGDN,       KC_PGUP,      KC_END,         KC_F12,
     KC_TRNS, KC_TRNS, KC_TRNS,    KC_TRNS, KC_TRNS,      KC_LEFT,       KC_DOWN,       KC_UP,        KC_RIGHT,       KC_INT4,
-    QK_BOOT, KC_TRNS, KC_TRNS,    KC_TRNS, KC_TRNS,      LGUI(KC_LEFT), LGUI(KC_DOWN), LGUI(KC_UP),  LGUI(KC_RIGHT), KC_TRNS,
+    QK_BOOT, OS_MAC,  OS_WIN,     OS_LIN,  KC_TRNS,      LGUI(KC_LEFT), LGUI(KC_DOWN), LGUI(KC_UP),  LGUI(KC_RIGHT), KC_TRNS,
                       KC_TRNS,    KC_TRNS, KC_TRNS,      KC_TRNS,       KC_TRNS,       KC_TRNS
 ),
 
