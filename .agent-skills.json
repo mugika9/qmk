@@ -1,0 +1,22 @@
+{
+  "repos": [
+    {
+      "id": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills.git"
+    },
+    {
+      "id": "local/collections",
+      "path": "/home/ari/project/agent-skill-manager/collections"
+    }
+  ],
+  "skills": [
+    {
+      "repo": "anthropics/skills",
+      "path": "skill-creator"
+    },
+    {
+      "repo": "local/collections",
+      "path": "skills/brainstorm"
+    }
+  ]
+}
