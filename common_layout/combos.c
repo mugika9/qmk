@@ -62,7 +62,7 @@ combo_t key_combos[] = {
     [JM_DELETE_MAC] = COMBO(jm_mac_combo, KC_DEL),
     [JM_DELETE_WIN] = COMBO(jm_win_combo, KC_DEL),
     [SD_Q]          = COMBO(sd_combo, KC_GRV),
-    [KL_P]          = COMBO(kl_combo, KC_F20),
+    [KL_P]          = COMBO_ACTION(kl_combo),
     [DF_T]          = COMBO(df_combo, KC_T),
     [JK_OSM_MAC]    = COMBO_ACTION(jk_osm_mac_combo),
     [JK_OSM_WIN]    = COMBO_ACTION(jk_osm_win_combo),
@@ -78,6 +78,17 @@ void process_combo_event(uint16_t combo_index, bool pressed) {
             break;
         case WE_ESCAPE:
             if (pressed) process_we_escape_combo();
+            break;
+        case KL_P:
+            if (pressed) {
+                if (is_lin()) {
+                    register_code(KC_LGUI);
+                    tap_code(KC_SPC);
+                    unregister_code(KC_LGUI);
+                } else {
+                    tap_code(KC_F20);
+                }
+            }
             break;
     }
 }
